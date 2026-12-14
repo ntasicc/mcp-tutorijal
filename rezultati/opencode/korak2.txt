@@ -1,0 +1,6 @@
+﻿ 
+> build · big-pickle
+
+⚙ ocene_lista_studenata Unknown
+⚙ ocene_prosek_studenta {"broj_indeksa":"2022/0042"}
+Prosek Marka Jovanovića (2022/0042) je **6.5** (2 položena ispita, 14 ESPB).

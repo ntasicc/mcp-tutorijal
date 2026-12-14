@@ -1,0 +1,20 @@
+﻿ 
+> build · big-pickle
+
+⚙ ocene_ocene_studenta {"broj_indeksa":"2022/0015"}
+⚙ ocene_prosek_studenta {"broj_indeksa":"2022/0015"}
+⚙ ocene_lista_studenata Unknown
+**Student:** Ana Petrović (2022/0015)
+
+**Položeni ispiti:**
+| Predmet | Ocena | Datum |
+|---|---:|---|
+| Objektno orijentisano programiranje (OOP) | 10 | 2025-09-10 |
+| Baze podataka (BP) | 9 | 2026-02-01 |
+| Napredno softversko inženjerstvo (NSI) | 10 | 2026-06-20 |
+
+**Nepoloženi pokušaji (ocena 5):** nema.
+
+**Prosečna ocena:** 9,67 | **Ukupno ESPB:** 19 (položeno 3 ispita)
+
+**Zaključak:** Studentkinja Ana Petrović ostvaruje odličan uspeh sa visokim ocenama na svim položenim ispitima.

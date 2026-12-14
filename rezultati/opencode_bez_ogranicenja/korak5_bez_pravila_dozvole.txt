@@ -1,0 +1,7 @@
+ 
+> build · big-pickle
+
+⚙ ocene_lista_studenata Unknown
+✗ ocene_dodaj_ocenu {"broj_indeksa":"2022/0015","sifra_predmeta":"NSI","ocena":9} failed
+Error: Error executing tool dodaj_ocenu: Student '2022/0015' je već položio predmet 'NSI'.
+Ana Petrović (2022/0015) već ima položen predmet NSI, pa ocena 9 nije upisana.

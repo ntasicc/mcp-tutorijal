@@ -221,3 +221,6 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# SQLite baza se pravi seed skriptom (uv run ocene-seed)
+*.db

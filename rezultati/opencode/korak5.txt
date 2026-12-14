@@ -1,0 +1,7 @@
+﻿ 
+> build · big-pickle
+
+⚙ ocene_lista_studenata Unknown
+! permission requested: ocene_dodaj_ocenu (*); auto-rejecting
+✗ ocene_dodaj_ocenu {"broj_indeksa":"2022/0015","sifra_predmeta":"NSI","ocena":9} failed
+Error: The user rejected permission to use this specific tool call.

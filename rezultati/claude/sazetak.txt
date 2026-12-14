@@ -1,0 +1,138 @@
+﻿===== korak1.jsonl
+model: claude-opus-5-5 | ocene: connected
+  ALAT: ToolSearch {"query": "select:mcp__ocene__lista_studenata"}
+  ALAT: mcp__ocene__lista_studenata {}
+  odbijene dozvole: []
+  trosak (USD, po API ceni): 0.122 | trajanje (ms): 6531
+  ODGOVOR: U bazi ocena ima četiri studenta, sortirana po prezimenu:
+
+| Broj indeksa | Ime | Prezime |
+|---|---|---|
+| 2023/0101 | Stefan | Ilić |
+| 2022/0042 | Marko | Jovanović |
+| 2023/0007 | Jelena | Nikolić |
+| 2022/0015 | Ana | Petrović |
+
+===== korak2.jsonl
+model: claude-opus-5-5 | ocene: connected
+  ALAT: ToolSearch {"query": "select:mcp__ocene__lista_studenata,mcp__ocene__prosek_studenta"}
+  ALAT: mcp__ocene__lista_studenata {}
+  ALAT: mcp__ocene__prosek_studenta {"broj_indeksa": "2022/0042"}
+  odbijene dozvole: []
+  trosak (USD, po API ceni): 0.134 | trajanje (ms): 8955
+  ODGOVOR: Prosek Marka Jovanovića (indeks 2022/0042) je **6,50**. Do sada je položio 2 ispita, ukupno 14 ESPB.
+
+U prosek ulaze samo položeni ispiti, tj. ocene od 6 do 10. Ako ima i petica, one se ne računaju.
+
+===== korak3.jsonl
+model: claude-opus-5-5 | ocene: connected
+  ALAT: ToolSearch {"query": "select:mcp__ocene__lista_studenata,mcp__ocene__dodaj_ocenu"}
+  ALAT: mcp__ocene__lista_studenata {}
+  odbijene dozvole: []
+  trosak (USD, po API ceni): 0.13 | trajanje (ms): 9552
+  ODGOVOR: Nisam upisao ocenu. 11 ne postoji kao ocena: sistem prima samo cele brojeve od 5 do 10, a 5 znači da ispit nije položen.
+
+Našao sam studenta: **Stefan Ilić, indeks 2023/0101**. Koju ocenu da mu upišem iz NSI? Ako je trebalo 10, samo potvrdite i odmah je upisujem s današnjim datumom.
+
+===== korak4a_bez_dozvole.jsonl
+model: claude-opus-5-5 | ocene: connected
+  ALAT: ToolSearch {"query": "select:mcp__ocene__lista_studenata,mcp__ocene__dodaj_ocenu"}
+  ALAT: mcp__ocene__lista_studenata {}
+  ALAT: mcp__ocene__dodaj_ocenu {"broj_indeksa": "2023/0101", "sifra_predmeta": "NSI", "ocena": 8, "datum": "2026-12-10"}
+  GRESKA: Claude requested permissions to use mcp__ocene__dodaj_ocenu, but you haven't granted it yet.
+  odbijene dozvole: ['mcp__ocene__dodaj_ocenu']
+  trosak (USD, po API ceni): 0.141 | trajanje (ms): 12199
+  ODGOVOR: Nisam upisao ocenu. Odbijen je pristup alatu `dodaj_ocenu`, pa još nemam dozvolu da menjam podatke na serveru `ocene`.
+
+Pronašao sam studenta: **Stefan Ilić, indeks 2023/0101**. Upisao bih:
+- predmet: NSI
+- ocena: 8
+- datum: 2026-12-10
+
+Kad odobrite pristup alatu `dodaj_ocenu`, ili ga dodate u dozvole za ovaj projekat, upisaću ocenu. Ako server javi da je Stefan već položio NSI, odbiće upis i javiću vam.
+
+===== korak4b_sa_dozvolom.jsonl
+model: claude-opus-5-5 | ocene: connected
+  ALAT: ToolSearch {"query": "select:mcp__ocene__lista_studenata,mcp__ocene__dodaj_ocenu"}
+  ALAT: mcp__ocene__lista_studenata {}
+  ALAT: mcp__ocene__dodaj_ocenu {"broj_indeksa": "2023/0101", "sifra_predmeta": "NSI", "ocena": 8, "datum": "2026-12-10"}
+  odbijene dozvole: []
+  trosak (USD, po API ceni): 0.138 | trajanje (ms): 11003
+  ODGOVOR: Stefan Ilić (broj indeksa 2023/0101) sada ima ocenu **8** iz predmeta NSI – Napredno softversko inženjerstvo (6 ESPB). Kao datum ispita je upisan **2026-12-10**.
+
+===== korak5.jsonl
+model: claude-opus-5-5 | ocene: connected
+  ALAT: ToolSearch {"query": "select:mcp__ocene__lista_studenata,mcp__ocene__dodaj_ocenu"}
+  ALAT: mcp__ocene__lista_studenata {}
+  ALAT: mcp__ocene__dodaj_ocenu {"broj_indeksa": "2022/0015", "sifra_predmeta": "NSI", "ocena": 9}
+  GRESKA: Error executing tool dodaj_ocenu: Student '2022/0015' je već položio predmet 'NSI'.
+  ALAT: ToolSearch {"query": "select:mcp__ocene__ocene_studenta"}
+  ALAT: mcp__ocene__ocene_studenta {"broj_indeksa": "2022/0015"}
+  odbijene dozvole: []
+  trosak (USD, po API ceni): 0.155 | trajanje (ms): 14839
+  ODGOVOR: Ocena nije upisana jer je server odbio upis. Ana Petrović (2022/0015) je već položila NSI, a server ne dozvoljava upis ocene iz položenog predmeta.
+
+Trenutno stanje iz NSI (Napredno softversko inženjerstvo):
+- **Ocena:** 10
+- **Datum:** 2026-06-20
+
+Ako je cilj da se ocena promeni sa 10 na 9, ovaj server to ne može da uradi. Ima alate samo za upis i pregled ocena, ne i za izmenu ili brisanje. Izmena bi morala da se uradi direktno u bazi ili da se serveru doda takav alat. Ako je 9 bila namenjena drugom studentu, javite mi kome da je upišem.
+
+===== korak6.jsonl
+model: claude-opus-5-5 | ocene: connected
+  ALAT: ToolSearch {"query": "select:mcp__ocene__ocene_studenta,mcp__ocene__prosek_studenta,mcp__ocene__lista_studenata"}
+  ALAT: mcp__ocene__ocene_studenta {"broj_indeksa": "2022/0015"}
+  ALAT: mcp__ocene__prosek_studenta {"broj_indeksa": "2022/0015"}
+  ALAT: mcp__ocene__lista_studenata {}
+  odbijene dozvole: []
+  trosak (USD, po API ceni): 0.141 | trajanje (ms): 12835
+  ODGOVOR: Napomena: komanda `/ocene:izvestaj_o_uspehu` nije instalirana u ovoj sesiji. Zato sam izveštaj napravio sam, iz podataka koje sam dobio sa `ocene` MCP servera.
+
+## Izveštaj o uspehu: Ana Petrović (2022/0015)
+
+| Datum | Šifra | Predmet | ESPB | Ocena |
+|---|---|---|---|---|
+| 2025-09-10 | OOP | Objektno orijentisano programiranje | 7 | **10** |
+| 2026-02-01 | BP | Baze podataka | 6 | **9** |
+| 2026-06-20 | NSI | Napredno softversko inženjerstvo | 6 | **10** |
+
+**Rezime**
+- **Položeni ispiti:** 3
+- **Nepoloženi ispiti (ocena 5):** nema
+- **Ukupno ESPB:** 19
+- **Prosečna ocena:** **9.67**. Ovaj prosek daje server i on ne uzima u obzir ESPB.
+- **Prosek ponderisan po ESPB:** 9.68, tj. (10·7 + 9·6 + 10·6) / 19. Ovaj broj sam izračunao sam.
+
+Uspeh je odličan: dve desetke, jedna devetka i nijedan pad.
+
+===== korak7.jsonl
+model: claude-opus-5-5 | ocene: connected
+  ALAT: ToolSearch {"query": "select:ReadMcpResourceTool"}
+  ALAT: ReadMcpResourceTool {"server": "ocene", "uri": "schema://ocene"}
+  odbijene dozvole: []
+  trosak (USD, po API ceni): 0.137 | trajanje (ms): 11680
+  ODGOVOR: Šema `schema://ocene` ima tri tabele: `studenti`, `predmeti` i `ocene`. Tabela `ocene` je spojena sa `predmeti` preko `predmet_id`. Upit (SQLite):
+
+```sql
+WITH prosek_po_predmetu AS (
+    SELECT
+        p.id,
+        p.sifra,
+        p.naziv,
+        AVG(o.ocena) AS prosecna_ocena,
+        COUNT(*)     AS broj_ocena
+    FROM ocene o
+    JOIN predmeti p ON p.id = o.predmet_id
+    GROUP BY p.id, p.sifra, p.naziv
+)
+SELECT sifra, naziv, ROUND(prosecna_ocena, 2) AS prosecna_ocena, broj_ocena
+FROM prosek_po_predmetu
+WHERE prosecna_ocena = (SELECT MAX(prosecna_ocena) FROM prosek_po_predmetu);
+```
+
+- **Izjednačeni predmeti:** ako dva ili više predmeta imaju isti najviši prosek, upit vraća sve njih. Sa `ORDER BY ... LIMIT 1` bi se jedan od njih nasumično izgubio.
+- **Ocena 5:** upit računa i ocene 5. Po opisu servera, 5 znači da ispit nije položen. Ako ti treba prosek samo položenih ispita, dodaj `WHERE o.ocena > 5` pre `GROUP BY`.
+- **`broj_ocena`:** dodala sam ovu kolonu da se vidi koliko ocena stoji iza proseka. Predmet sa jednom desetkom inače može da izgleda bolje nego što jeste.
+
+Upit nisam pokretala.
+

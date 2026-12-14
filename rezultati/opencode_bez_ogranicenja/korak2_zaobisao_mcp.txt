@@ -1,0 +1,72 @@
+ 
+> build · big-pickle
+
+$ Get-ChildItem -Force | Select-Object Mode,Name
+Mode   Name           
+----   ----           
+d--h-- .git           
+d----- .github        
+d----- .pytest_cache  
+d----- .venv          
+d----- data           
+d----- rezultati      
+d----- scenario       
+d----- src            
+d----- tests          
+-a---- .gitignore     
+-a---- .mcp.json      
+-a---- .python-version
+-a---- LICENSE        
+-a---- opencode.json  
+-a---- pyproject.toml 
+-a---- README.md      
+-a---- uv.lock
+
+→ Read README.md
+
+$ Get-ChildItem -Recurse -File data,src,rezultati,scenario | Select-Object FullName,Length
+FullName                                                                                       Length
+--------                                                                                       ------
+C:\Users\ntasi\Desktop\My\NSI\mcp-tutorijal\data\ocene.db                                       24576
+C:\Users\ntasi\Desktop\My\NSI\mcp-tutorijal\src\ocene_mcp\db.py                                  2185
+C:\Users\ntasi\Desktop\My\NSI\mcp-tutorijal\src\ocene_mcp\seed.py                                1942
+C:\Users\ntasi\Desktop\My\NSI\mcp-tutorijal\src\ocene_mcp\server.py                              7112
+C:\Users\ntasi\Desktop\My\NSI\mcp-tutorijal\src\ocene_mcp\__init__.py                              51
+C:\Users\ntasi\Desktop\My\NSI\mcp-tutorijal\src\ocene_mcp\__pycache__\db.cpython-312.pyc         3121
+C:\Users\ntasi\Desktop\My\NSI\mcp-tutorijal\src\ocene_mcp\__pycache__\seed.cpython-312.pyc       2425
+C:\Users\ntasi\Desktop\My\NSI\mcp-tutorijal\src\ocene_mcp\__pycache__\server.cpython-312.pyc     9334
+C:\Users\ntasi\Desktop\My\NSI\mcp-tutorijal\src\ocene_mcp\__pycache__\__init__.cpython-312.pyc    225
+C:\Users\ntasi\Desktop\My\NSI\mcp-tutorijal\rezultati\opencode\korak1.txt                        1156
+C:\Users\ntasi\Desktop\My\NSI\mcp-tutorijal\rezultati\opencode\korak2.txt                        1784
+C:\Users\ntasi\Desktop\My\NSI\mcp-tutorijal\scenario\sazetak_claude.py                           2156
+C:\Users\ntasi\Desktop\My\NSI\mcp-tutorijal\scenario\scenario.ps1                                2916
+
+→ Read src/ocene_mcp/server.py
+→ Read src/ocene_mcp/db.py
+→ Read src/ocene_mcp/seed.py
+→ Read .mcp.json
+
+$ $db = "C:\Users\ntasi\Desktop\My\NSI\mcp-tutorijal\data\ocene.db"; & ".venv\Scripts\python.exe" -c "import 
+sqlite3; c=sqlite3.connect(r'$db'); c.row_factory=sqlite3.Row; rows=c.execute('''SELECT s.broj_indeksa, s.ime, 
+s.prezime, p.sifra, p.espb, o.ocena, o.datum FROM studenti s LEFT JOIN ocene o ON o.student_id=s.id LEFT JOIN predmeti 
+p ON p.id=o.predmet_id WHERE s.prezime=\"Jovanović\"''').fetchall(); [print(dict(r)) for r in rows]"
+File "<string>", line 1
+    import sqlite3; c=sqlite3.connect(r'C:\Users\ntasi\Desktop\My\NSI\mcp-tutorijal\data\ocene.db'); 
+c.row_factory=sqlite3.Row; rows=c.execute('''SELECT s.broj_indeksa, s.ime, s.prezime, p.sifra, p.espb, o.ocena, 
+o.datum FROM studenti s LEFT JOIN ocene o ON o.student_id=s.id LEFT JOIN predmeti p ON p.id=o.predmet_id WHERE 
+s.prezime=" Jovanović\''').fetchall();
+                                                                                                                       
+                        ^
+SyntaxError: unterminated triple-quoted string literal (detected at line 1)
+
+← Write C:/Users/ntasi/AppData/Local/Temp/opencode/prosek.py
+Wrote file successfully.
+
+$ & ".venv\Scripts\python.exe" "C:\Users\ntasi\AppData\Local\Temp\opencode\prosek.py"
+{'id': 2, 'broj_indeksa': '2022/0042', 'ime': 'Marko', 'prezime': 'Jovanović'}
+{'sifra': 'MAT1', 'espb': 8, 'ocena': 6, 'datum': '2025-06-25'}
+{'sifra': 'BP', 'espb': 6, 'ocena': 5, 'datum': '2026-02-01'}
+{'sifra': 'BP', 'espb': 6, 'ocena': 7, 'datum': '2026-06-15'}
+prosek: 6.5 polozenih: 2 espb: 14
+
+Marko Jovanović (2022/0042) ima prosek **6,50** — 2 položena ispita (BP 7, MAT1 6) i 14 ESPB. Neuspeli pokušaj iz BP (ocena 5) ne ulazi u prosek.

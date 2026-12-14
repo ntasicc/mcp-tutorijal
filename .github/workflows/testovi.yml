@@ -1,0 +1,30 @@
+name: testovi
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  pytest:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: astral-sh/setup-uv@v7
+
+      # --locked: instalira tačno verzije iz uv.lock i pada ako lock fajl nije ažuran
+      - name: Instalacija zavisnosti
+        run: uv sync --locked
+
+      - name: Seed baze
+        run: uv run ocene-seed
+
+      - name: Testovi
+        run: uv run pytest -v

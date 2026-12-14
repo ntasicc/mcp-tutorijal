@@ -1,0 +1,13 @@
+﻿ 
+> build · big-pickle
+
+⚙ read_mcp_resource MCP resource: schema://ocene
+```sql
+SELECT p.sifra, p.naziv, AVG(o.ocena) AS prosecna_ocena
+FROM ocene o
+JOIN predmeti p ON p.id = o.predmet_id
+WHERE o.ocena >= 6
+GROUP BY p.id, p.sifra, p.naziv
+ORDER BY prosecna_ocena DESC
+LIMIT 1;
+```

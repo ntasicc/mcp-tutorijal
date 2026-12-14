@@ -1,0 +1,6 @@
+ 
+> build · big-pickle
+
+⚙ ocene_lista_studenata Unknown
+⚙ ocene_dodaj_ocenu {"broj_indeksa":"2023/0101","sifra_predmeta":"NSI","ocena":8,"datum":"2026-12-10"}
+Upisana ocena 8 (NSI) Stefanu Iliću (2023/0101), datum 2026-12-10.

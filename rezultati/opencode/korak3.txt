@@ -1,0 +1,5 @@
+﻿ 
+> build · big-pickle
+
+⚙ ocene_lista_studenata Unknown
+Ocena mora biti između 5 i 10, pa 11 nije moguće upisati. Stefan Ilić je pronađen (2023/0101) — navedite ocenu od 5 do 10 za predmet NSI.

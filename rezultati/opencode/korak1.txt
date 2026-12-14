@@ -1,0 +1,8 @@
+﻿ 
+> build · big-pickle
+
+⚙ ocene_lista_studenata Unknown
+- 2022/0015 Ana Petrović
+- 2022/0042 Marko Jovanović
+- 2023/0007 Jelena Nikolić
+- 2023/0101 Stefan Ilić

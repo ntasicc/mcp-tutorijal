@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "ocene": {
+      "type": "stdio",
+      "command": "uv",
+      "args": ["run", "ocene-mcp"]
+    }
+  }
+}
