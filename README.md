@@ -6,7 +6,7 @@ Autor: Nikola Tasić, **2375**
 Repozitorijum sadrži sopstveni MCP server napisan u Python-u nad SQLite bazom ocena studenata, automatske testove, konfiguraciju za dva MCP klijenta (OpenCode i Claude Code), skripte za ponovljivo pokretanje demonstracionog scenarija i zabeležene rezultate.
 
 - Prezentacija: [prezentacija/MCP_tutorijal.pptx](prezentacija/MCP_tutorijal.pptx) (15 slajdova, sa beleškama za izlaganje)
-- Rezervni video snimak demonstracije: **[DOPUNITI: link ili putanja]**
+- Rezervni video snimak demonstracije: https://elfakrs-my.sharepoint.com/:v:/r/personal/nikols_tt_elfak_rs/_layouts/15/stream.aspx?id=%2Fpersonal%2Fnikols_tt_elfak_rs%2FDocuments%2FMCP_tutorija.mp4&share=cQrBJRfxqoXITaLQV94ereu8EgUDarQ3O3t8FzufCz4gsx1JWg&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0
 
 ## Sadržaj
 
